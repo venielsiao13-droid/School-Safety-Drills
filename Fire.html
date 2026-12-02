@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="School fire drill safety and evacuation guide.">
+  <title>Fire Drill Safety | School Safety & Drills</title>
+  <style>
+    :root {
+      --navy: #102a43;
+      --blue: #1769aa;
+      --blue-dark: #0f4f82;
+      --sky: #eaf5ff;
+      --green: #16835d;
+      --yellow: #ffd45c;
+      --text: #253746;
+      --muted: #647789;
+      --surface: #ffffff;
+      --page: #f4f8fc;
+      --border: #dce8f1;
+      --shadow: 0 16px 40px rgba(16, 42, 67, .09);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background: var(--page);
+      line-height: 1.65;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    .container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      color: white;
+      background: rgba(16, 42, 67, .96);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 5px 22px rgba(0,0,0,.12);
+    }
+    .nav-wrap {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-block: 12px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 900;
+      letter-spacing: .04em;
+      line-height: 1.2;
+    }
+    .brand-icon {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: rgba(255,255,255,.12);
+      font-size: 1.35rem;
+    }
+    .brand span { color: var(--yellow); }
+    .nav-links { display: flex; align-items: center; gap: 8px; }
+    .nav-links a {
+      text-decoration: none;
+      color: #eaf5ff;
+      padding: 9px 13px;
+      border-radius: 10px;
+      font-size: .94rem;
+      transition: background .2s ease;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible { background: rgba(255,255,255,.13); }
+    .menu-toggle {
+      display: none;
+      border: 1px solid rgba(255,255,255,.35);
+      color: white;
+      background: transparent;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      color: white;
+      padding: clamp(62px, 9vw, 112px) 0;
+      background:
+        linear-gradient(105deg, rgba(9, 31, 51, .88), rgba(16, 42, 67, .52)),
+        url("SCHOOL.png") center / cover no-repeat,
+        var(--navy);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 420px;
+      height: 420px;
+      right: -120px;
+      bottom: -230px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 50%;
+      box-shadow: 0 0 0 55px rgba(255,255,255,.035), 0 0 0 110px rgba(255,255,255,.025);
+    }
+    .hero-content {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(230px, .7fr);
+      align-items: center;
+      gap: 44px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--yellow);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 28px; height: 2px; background: currentColor; }
+    h1 {
+      max-width: 760px;
+      margin: 15px 0 18px;
+      font-size: clamp(2.5rem, 6.5vw, 5rem);
+      line-height: 1.04;
+      letter-spacing: -.045em;
+    }
+    .hero-copy {
+      max-width: 650px;
+      color: #e4eff8;
+      font-size: clamp(1.02rem, 2vw, 1.18rem);
+      margin: 0;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 9px;
+      min-height: 48px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      text-decoration: none;
+      font-weight: 800;
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { color: #18334a; background: var(--yellow); box-shadow: 0 8px 22px rgba(255,212,92,.2); }
+    .button-primary:hover { background: #ffe17f; }
+    .button-ghost { color: white; border-color: rgba(255,255,255,.45); background: rgba(255,255,255,.08); }
+    .hero-card {
+      padding: 28px;
+      border: 1px solid rgba(255,255,255,.28);
+      border-radius: 24px;
+      background: rgba(255,255,255,.10);
+      backdrop-filter: blur(8px);
+      text-align: center;
+    }
+    .hero-card .big-icon { font-size: 3.5rem; line-height: 1; }
+    .hero-card h2 { color: white; font-size: 1.35rem; margin: 14px 0 8px; }
+    .hero-card p { color: #e4eff8; margin: 0; font-size: .96rem; }
+
+    .section { padding: 74px 0; }
+    .section-heading { max-width: 720px; margin-bottom: 30px; }
+    .section-heading .eyebrow { color: var(--blue); }
+    .section-heading h2 {
+      color: var(--navy);
+      margin: 10px 0 12px;
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      line-height: 1.15;
+      letter-spacing: -.03em;
+    }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 1.05rem; }
+
+    .quick-info {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: -28px;
+      position: relative;
+      z-index: 2;
+    }
+    .info-card {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .info-icon {
+      display: grid;
+      place-items: center;
+      flex: 0 0 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: var(--sky);
+      font-size: 1.35rem;
+    }
+    .info-card strong { display: block; color: var(--navy); margin-bottom: 3px; }
+    .info-card p { margin: 0; color: var(--muted); font-size: .92rem; }
+
+    .steps-section { padding-top: 82px; }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .step-card {
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--surface);
+      box-shadow: 0 8px 26px rgba(16,42,67,.055);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .step-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .step-image-wrap { position: relative; background: #dfeaf2; overflow: hidden; }
+    .step-image-wrap img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      transition: transform .45s ease;
+    }
+    .step-card:hover .step-image-wrap img { transform: scale(1.035); }
+    .step-number {
+      position: absolute;
+      left: 16px;
+      top: 16px;
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      color: white;
+      background: var(--blue);
+      border: 3px solid rgba(255,255,255,.88);
+      font-weight: 900;
+      box-shadow: 0 5px 14px rgba(0,0,0,.15);
+    }
+    .step-content { padding: 22px 22px 24px; }
+    .step-content h3 { color: var(--navy); margin: 0 0 9px; font-size: 1.16rem; }
+    .step-content p { color: var(--muted); margin: 0; font-size: .96rem; }
+
+    .reminder {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      margin-top: 28px;
+      padding: 22px 24px;
+      border: 1px solid #c9e1f4;
+      border-left: 5px solid var(--blue);
+      border-radius: 16px;
+      background: var(--sky);
+    }
+    .reminder-icon { font-size: 1.7rem; }
+    .reminder strong { display: block; color: var(--navy); margin-bottom: 4px; }
+    .reminder p { margin: 0; color: #425c70; }
+
+    .bottom-cta {
+      padding: 36px;
+      border-radius: 24px;
+      color: white;
+      background: linear-gradient(120deg, var(--navy), #1769aa);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .bottom-cta h2 { margin: 0 0 8px; font-size: clamp(1.5rem, 3vw, 2rem); }
+    .bottom-cta p { margin: 0; color: #dceaf5; }
+    footer { padding: 28px 0; background: #0b2033; color: #c7d8e6; text-align: center; font-size: .9rem; }
+    footer strong { color: var(--yellow); }
+
+    @media (max-width: 850px) {
+      .hero-content { grid-template-columns: 1fr; gap: 28px; }
+      .hero-card { max-width: 440px; text-align: left; display: flex; align-items: center; gap: 20px; }
+      .hero-card .big-icon { font-size: 2.8rem; }
+      .hero-card h2 { margin-top: 0; }
+      .quick-info { grid-template-columns: 1fr; margin-top: 22px; }
+      .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .bottom-cta { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 620px) {
+      .container { width: min(100% - 30px, 1120px); }
+      .nav-wrap { min-height: 68px; }
+      .menu-toggle { display: inline-flex; }
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 8px 0 12px;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px; }
+      .nav-wrap { flex-wrap: wrap; }
+      .hero { padding: 58px 0 72px; }
+      .hero-card { padding: 20px; }
+      .section { padding: 56px 0; }
+      .steps-section { padding-top: 58px; }
+      .steps-grid { grid-template-columns: 1fr; gap: 17px; }
+      .step-image-wrap img { height: 245px; }
+      .bottom-cta { padding: 26px; }
+      .button { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="SCHOOL.html" aria-label="School Safety and Drills home">
+        <span class="brand-icon" aria-hidden="true">🛡️</span>
+        <span>SCHOOL SAFETY<br><span>&amp; DRILLS</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">☰ Menu</button>
+      <nav class="nav-links" id="main-nav" aria-label="Main navigation">
+        <a href="#steps">Drill Steps</a>
+        <a href="#reminders">Safety Reminder</a>
+        <a href="SCHOOL.html">Go back Home page</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-content">
+        <div>
+          <span class="eyebrow">Be prepared • Stay safe</span>
+          <h1>Fire Drill<br>Safety &amp; Evacuation</h1>
+          <p class="hero-copy">Knowing what to do when a fire alarm sounds can help protect you and your classmates. Learn the evacuation steps and practice them calmly.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#steps">Learn the drill <span aria-hidden="true">↓</span></a>
+            
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Key fire drill safety message">
+          <div class="big-icon" aria-hidden="true">🔥</div>
+          <div>
+            <h2>Stay calm. Evacuate. Assemble.</h2>
+            <p>When the alarm sounds, leave by the nearest safe exit. Follow your teacher’s instructions and never use elevators.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="quick-info" aria-label="Quick fire drill safety tips">
+        <article class="info-card">
+          <span class="info-icon" aria-hidden="true">🧎</span>
+          <div><strong>Stay calm</strong><p>Stop what you are doing, listen for instructions, and prepare to evacuate promptly.</p></div>
+        </article>
+        <article class="info-card">
+          <span class="info-icon" aria-hidden="true">🪑</span>
+          <div><strong>Use the safe exit</strong><p>Use the designated evacuation route. Do not stop to collect personal belongings.</p></div>
+        </article>
+        <article class="info-card">
+          <span class="info-icon" aria-hidden="true">✋</span>
+          <div><strong>Walk, don’t run</strong><p>Walk quickly and carefully in a line. Keep your hands free and do not push others.</p></div>
+        </article>
+      </div>
+    </div>
+
+    <section class="section steps-section" id="steps">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Fire drill guide</span>
+          <h2>Follow these 7 fire drill steps</h2>
+          <p>Practice each step with your class. Stay calm, listen to the alarm, and follow your school’s evacuation plan.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-image-wrap">
+              <img src="1.png"  loading="lazy">
+              <span class="step-number">01</span>
+            </div>
+            <div class="step-content">
+              <h3>RESPOND TO THE ALARM</h3>
+              <p>When you hear the fire alarm, stop your activity and pay attention to your teacher or safety personnel.</p>
+            </div>
+          </article>
+
+          <article class="step-card">
+            <div class="step-image-wrap">
+              <img src="2.png" alt="Student taking cover under a sturdy table" loading="lazy">
+              <span class="step-number">02</span>
+            </div>
+            <div class="step-content">
+              <h3>LEAVE YOUR BELONGINGS</h3>
+              <p>Do not waste time collecting bags, phones, or other belongings. Leave them behind.</p>
+            </div>
+          </article>
+
+          <article class="step-card">
+            <div class="step-image-wrap">
+              <img src="Step 3_ Stay Calm in Line.png" loading="lazy">
+              <span class="step-number">03</span>
+            </div>
+            <div class="step-content">
+              <h3>FOLLOW THE EXIT ROUTE</h3>
+              <p>Walk, don’t runto your shelter until the shaking stops.</p>
+            </div>
+          </article>
+
+          <article class="step-card">
+            <div class="step-image-wrap">
+              <img src="Fire Drill_ Go to the Assembly Area.png" loading="lazy">
+              <span class="step-number">04</span>
+            </div>
+            <div class="step-content">
+              <h3>EVACUATE CALMLY</h3>
+              <p>Walk quickly but do not run. Keep moving, stay in line, and do not push or crowd others.</p>
+            </div>
+          </article>
+
+          <article class="step-card">
+            <div class="step-image-wrap">
+              <img src="Step 5_ Report to Your Teacher.png"  loading="lazy">
+              <span class="step-number">05</span>
+            </div>
+            <div class="step-content">
+              <h3>GO TO THE ASSEMBLY AREA</h3>
+              <p>Proceed to the designated assembly area outside the building and stay with your class.</p>
+            </div>
+          </article>
+
+          <article class="step-card">
+            <div class="step-image-wrap">
+              <img src="Step 6_ Listen for Further Instructions.png" alt="Teacher checking student attendance" loading="lazy">
+              <span class="step-number">06</span>
+            </div>
+            <div class="step-content">
+              <h3>CHECK ATTENDANCE</h3>
+              <p>Your teacher will take attendance. Report anyone who is missing, injured, or needs help.</p>
+            </div>
+          </article>
+
+          <article class="step-card">
+            <div class="step-image-wrap">
+              <img src="Wait for the All-Clear Signal.png" loading="lazy">
+              <span class="step-number">07</span>
+            </div>
+            <div class="step-content">
+              <h3>WAIT FOR THE ALL-CLEAR</h3>
+              <p>Remain at the assembly area and do not re-enter the building until authorized school personnel give the all-clear.</p>
+            </div>
+          </article>
+        </div>
+
+        <aside class="reminder" id="reminders">
+          <span class="reminder-icon" aria-hidden="true">⚠️</span>
+          <div>
+            <strong>Important fire drill safety reminder</strong>
+            <p>Do not run, push, shout, or return for belongings. If you see smoke or fire, alert an adult and follow the school’s emergency procedures.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">🛡️ <strong>School Safety &amp; Drills</strong> · Know your exit, follow instructions, and stay safe.</div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const nav = document.querySelector("#main-nav");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = nav.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    nav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+      });
+    });
+  </script>
+</body>
+</html>
